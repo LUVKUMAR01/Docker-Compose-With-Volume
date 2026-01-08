@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  db:
+    image: mariadb:latest
+    container_name: mariadb_container
+    environment:
+      MYSQL_ROOT_PASSWORD: mnnit
+      MYSQL_DATABASE: responsedb
+    ports:
+      - :3306
+    volumes:
+      - "C:/Users/kumar/Desktop/MyDockerDatabase:/var/lib/mysql"
+
+  app:
+    image: springbootapp1
+    build: .
+    depends_on:
+      - db
+    ports:
+      - :8080
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mariadb://db:3306/responsedb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: mnnit
+    restart: always
